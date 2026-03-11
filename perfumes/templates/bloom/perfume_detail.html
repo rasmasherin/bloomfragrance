@@ -1,0 +1,29 @@
+{% include 'bloom/header.html' %}
+
+<div class="detail-container">
+
+  <div class="detail-img">
+    <img src="{{ perfume.image.url }}" alt="{{ perfume.name }}">
+  </div>
+
+  <div class="detail-info">
+    <h1>{{ perfume.name }}</h1>
+
+    <p class="price">₹ {{ perfume.price }}</p>
+
+    <p>{{ perfume.description }}</p>
+
+    <p><strong>Bottle Size:</strong> {{ perfume.ml }} ml</p>
+
+    <p><strong>Fragrance Type:</strong> {{ perfume.fragrance_type }}</p>
+
+    <form method="POST" action="{% url 'add_to_cart' perfume.id %}">
+      {% csrf_token %}
+      <button type="submit">Add to Cart</button>
+    </form>
+
+  </div>
+
+</div>
+
+{% include 'bloom/footer.html' %}

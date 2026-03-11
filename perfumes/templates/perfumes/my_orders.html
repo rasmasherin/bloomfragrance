@@ -1,0 +1,392 @@
+{% include 'bloom/header.html' %}
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Jost:wght@300;400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #f5f0e8;
+    --warm-white: #faf8f4;
+    --gold: #b8965a;
+    --gold-light: #d4b07a;
+    --dark: #1a1612;
+    --charcoal: #2e2a24;
+    --muted: #7a6f62;
+    --border: rgba(184,150,90,0.25);
+    --ink: #1a1612;
+    --card-bg: #ffffff;
+    --warm-grey: rgba(184,150,90,0.18);
+    --success: #5a8a6a;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--warm-white);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  a { text-decoration: none; color: inherit; }
+
+  /* ─── Page Layout ─────────────────────────────────────── */
+  .orders-wrapper {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 120px 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .page-header {
+    margin-bottom: 52px;
+    padding-bottom: 28px;
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    position: relative;
+  }
+
+  .page-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold) 0%, transparent 100%);
+    opacity: 0.4;
+  }
+
+  .page-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    line-height: 1;
+  }
+
+  .page-header .subtitle {
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 400;
+    opacity: 0.8;
+    padding-bottom: 2px;
+  }
+
+  /* ─── Order Card ───────────────────────────────────────── */
+  .order-card {
+    background: var(--card-bg);
+    border: 1px solid var(--warm-grey);
+    border-radius: 3px;
+    margin-bottom: 28px;
+    overflow: hidden;
+    transition: box-shadow 0.4s ease, transform 0.4s ease;
+    animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    box-shadow: 0 2px 12px rgba(26,20,16,0.04);
+  }
+
+  .order-card:hover {
+    box-shadow: 0 12px 40px rgba(26,20,16,0.10), 0 0 0 1px rgba(184,150,90,0.20);
+    transform: translateY(-2px);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .card-header {
+    background: linear-gradient(135deg, #1f1a14 0%, #2e2820 60%, #241e18 100%);
+    color: #fff;
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0.6;
+  }
+
+  .order-id {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--gold-light);
+  }
+
+  .card-meta {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 3px;
+  }
+
+  .status-step.pending.active{
+  background:#d4b07a;
+  color:#fff;
+}
+
+.status-step.processing.active{
+  background:#6c7a89;
+  color:#fff;
+}
+
+.status-step.shipped.active{
+  background:#4a90e2;
+  color:#fff;
+}
+
+.status-step.delivered.active{
+  background:#2ecc71;   /* GREEN */
+  color:#fff;
+}
+
+.status-step.cancelled.active{
+  background:#e74c3c;
+  color:#fff;
+}
+
+  .meta-label { font-size: 0.63rem; letter-spacing: 0.20em; text-transform: uppercase; color: rgba(255,255,255,0.38); }
+  .meta-value { font-size: 0.83rem; color: rgba(255,255,255,0.88); font-weight: 300; letter-spacing: 0.02em; }
+
+  .card-body { padding: 28px; }
+  .status-section { margin-bottom: 28px; }
+  .status-label { font-size: 0.63rem; letter-spacing: 0.20em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; display: block; }
+  .status-track { display: flex; gap: 3px; position: relative; }
+  .status-step { flex: 1; text-align: center; padding: 9px 4px; font-size: 0.65rem; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; border-radius: 2px; transition: all 0.25s ease; position: relative; }
+  .status-step.active { background: var(--success); color: #fff; box-shadow: 0 2px 10px rgba(90,138,106,0.35); }
+  .status-step.active::after { content: ''; position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%); width: 4px; height: 4px; background: var(--success); border-radius: 50%; }
+  .status-step.inactive { background: rgba(184,150,90,0.08); color: var(--muted); border: 1px solid var(--warm-grey); }
+
+  .card-divider { height: 1px; background: linear-gradient(90deg, var(--warm-grey), transparent); margin: 24px 0; opacity: 0.8; }
+
+  .order-item { display: flex; gap: 22px; padding: 18px 0; border-bottom: 1px solid var(--warm-grey); align-items: flex-start; transition: background 0.2s ease; }
+  .order-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .item-img-wrap { flex-shrink: 0; width: 84px; height: 104px; overflow: hidden; border-radius: 2px; background: var(--cream); box-shadow: 0 2px 10px rgba(26,20,16,0.08); }
+  .item-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+  .order-item:hover .item-img-wrap img { transform: scale(1.06); }
+  .item-details { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding-top: 4px; }
+  .item-name { font-family: 'Cormorant Garamond', serif; font-size: 1.18rem; font-weight: 500; color: var(--ink); line-height: 1.3; letter-spacing: 0.01em; }
+  .item-row { display: flex; gap: 24px; flex-wrap: wrap; }
+  .item-field { display: flex; flex-direction: column; gap: 3px; }
+  .item-field-label { font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+  .item-field-value { font-size: 0.90rem; font-weight: 500; color: var(--ink); letter-spacing: 0.01em; }
+
+  .card-footer { background: linear-gradient(to right, var(--cream), #f0ebe1); border-top: 1px solid var(--warm-grey); padding: 18px 28px; display: flex; justify-content: flex-end; align-items: center; gap: 14px; }
+  .total-label { font-size: 0.68rem; letter-spacing: 0.20em; text-transform: uppercase; color: var(--muted); }
+  .total-amount { font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; font-weight: 600; color: var(--gold); letter-spacing: 0.03em; }
+
+  .empty-state { text-align: center; padding: 80px 20px; border: 1px dashed rgba(184,150,90,0.30); border-radius: 3px; background: #fff; }
+  .empty-icon { font-size: 3rem; margin-bottom: 16px; opacity: 0.20; color: var(--gold); }
+  .empty-state p { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 300; color: var(--muted); letter-spacing: 0.06em; font-style: italic; }
+
+  .cancel-btn { background: #b8965a; color: #fff; border: none; padding: 6px 14px; font-size: 0.75rem; border-radius: 3px; cursor: pointer; transition: all 0.3s ease; }
+  .cancel-btn:hover { background: #d4b07a; }
+
+  .cancel-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; justify-content: center; align-items: center; z-index: 100; }
+  .modal-content { background: #fff; padding: 28px; border-radius: 5px; max-width: 400px; width: 100%; }
+
+  @media (max-width: 600px) {
+    .page-header { flex-direction: column; gap: 4px; }
+    .page-header h2 { font-size: 2rem; }
+    .card-header { flex-direction: column; align-items: flex-start; }
+    .meta-item { align-items: flex-start; }
+    .card-body { padding: 20px; }
+    .card-footer { padding: 14px 20px; }
+  }
+
+
+</style>
+
+{% block content %}
+
+<div class="orders-wrapper">
+
+  <div class="page-header">
+    <h2>My Orders</h2>
+    <span class="subtitle">Order History</span>
+  </div>
+
+  {% for order in orders %}
+  <div class="order-card">
+
+    <div class="card-header">
+      <span class="order-id">Order #{{ order.id }}</span>
+      <div class="card-meta">
+        <div class="meta-item">
+          <span class="meta-label">Date</span>
+          <span class="meta-value">{{ order.created_at }}</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Payment</span>
+          <span class="meta-value">{{ order.payment_method }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-body">
+
+    <div class="status-track">
+
+<div class="status-step pending {% if order.status == 'pending' or order.status == 'processing' or order.status == 'shipped' or order.status == 'delivered' %}active{% else %}inactive{% endif %}">
+Pending
+</div>
+
+<div class="status-step processing {% if order.status == 'processing' or order.status == 'shipped' or order.status == 'delivered' %}active{% else %}inactive{% endif %}">
+Processing
+</div>
+
+<div class="status-step shipped {% if order.status == 'shipped' or order.status == 'delivered' %}active{% else %}inactive{% endif %}">
+Shipped
+</div>
+
+<div class="status-step delivered {% if order.status == 'delivered' %}active{% else %}inactive{% endif %}">
+Delivered
+</div>
+
+<div class="status-step cancelled {% if order.status == 'cancelled' %}active{% else %}inactive{% endif %}">
+Cancelled
+</div>
+
+</div>
+
+      <div class="card-divider"></div>
+
+      {% for item in order.items.all %}
+      <div class="order-item">
+        <div class="item-img-wrap">
+          <img src="{{ item.perfume_image.url }}" alt="{{ item.perfume_name }}">
+        </div>
+        <div class="item-details">
+          <div class="item-name">{{ item.perfume_name }}</div>
+          <div class="item-row">
+            <div class="item-field">
+              <span class="item-field-label">Price</span>
+              <span class="item-field-value">₹{{ item.price }}</span>
+            </div>
+            <div class="item-field">
+              <span class="item-field-label">Quantity</span>
+              <span class="item-field-value">{{ item.quantity }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+
+    </div>
+
+    <div class="card-footer">
+      <span class="total-label">Order Total</span>
+      <span class="total-amount">₹{{ order.total_amount }}</span>
+
+      {% if order.status != 'cancelled' %}
+      <button class="cancel-btn" data-id="{{ order.id }}" onclick="openCancelModal(this)">
+    Cancel Order
+</button>
+      {% endif %}
+    </div>
+
+  </div>
+  {% empty %}
+  <div class="empty-state">
+    <div class="empty-icon">◈</div>
+    <p>You have no orders yet.</p>
+  </div>
+  {% endfor %}
+
+</div>
+
+<!-- Cancel Order Modal (Outside the loop) -->
+<div id="cancelModal" class="cancel-modal" style="display:none;">
+  <div class="modal-content">
+    <h3>Cancel Order</h3>
+    <form method="POST" action="{% url 'cancel_order' %}">
+      {% csrf_token %}
+      <input type="hidden" name="order_id" id="order_id">
+      
+      <label><input type="radio" name="reason" value="Ordered by mistake" required> Ordered by mistake</label><br>
+      <label><input type="radio" name="reason" value="Found a better price"> Found a better price</label><br>
+      <label><input type="radio" name="reason" value="Shipping will take too long"> Shipping will take too long</label><br>
+      <label><input type="radio" name="reason" value="Product not needed anymore"> Product not needed anymore</label><br>
+      <label><input type="radio" name="reason" value="Other" id="other-reason-radio"> Other</label><br>
+      <textarea name="other_reason" id="other-reason-text" placeholder="Enter your reason" style="display:none;"></textarea><br>
+
+      <button type="submit" class="cancel-btn">Submit</button>
+      <button type="button" class="cancel-btn" onclick="closeCancelModal()">Close</button>
+    </form>
+  </div>
+</div>
+
+<script>
+function openCancelModal(button) {
+    let orderId = button.dataset.id;
+
+    document.getElementById("order_id").value = orderId;
+
+    document.getElementById("cancelModal").style.display = "flex";
+}
+
+function closeCancelModal() {
+    document.getElementById("cancelModal").style.display = "none";
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const otherRadio = document.getElementById("other-reason-radio");
+    const otherText = document.getElementById("other-reason-text");
+
+    if (otherRadio && otherText) {
+
+        otherRadio.addEventListener("change", function () {
+            otherText.style.display = "block";
+        });
+
+        document.querySelectorAll('input[name="reason"]').forEach(function (radio) {
+            radio.addEventListener("change", function () {
+                if (this.value !== "Other") {
+                    otherText.style.display = "none";
+                }
+            });
+        });
+
+    }
+
+});
+</script>
+{% include 'bloom/footer.html' %}
+{% endblock %}

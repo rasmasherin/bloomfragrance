@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bloom Fragrance - Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --gold:#c8a87a;
+  --gold-light:#e8d5b0;
+  --gold-dark:#a8854a;
+  --dark:#1a1714;
+  --mid:#6b6460;
+  --light:#faf8f4;
+  --light-2:#f2ede4;
+  --border:#e5ddd0;
+  --white:#ffffff;
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  font-family: 'Jost', sans-serif;
+  background: var(--white);
+  color: var(--dark);
+  overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* ── HEADER ── */
+header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 60px;
+  background: rgba(250,248,244,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  animation: fadeDown 0.8s ease both;
+}
+
+h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(32px, 5vw, 48px);
+  font-weight:300;
+  letter-spacing:4px;
+  color:var(--dark);
+  text-transform:uppercase;
+  position:relative;
+  display:inline-block;
+}
+
+h2::after{
+  content:'';
+  display:block;
+  width:60px;
+  height:1px;
+  background:linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin:20px auto 0;
+}
+
+/* PAGE HEADER */
+.page-header{
+  text-align:center;
+  padding:120px 20px 56px;
+  position:relative;
+  z-index:1;
+}
+
+.page-header .eyebrow{
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:5px;
+  color:var(--gold);
+  text-transform:uppercase;
+  display:block;
+  margin-bottom:14px;
+}
+
+.page-header h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(30px,5vw,46px);
+  font-weight:300;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  color:var(--dark);
+  display:inline-block;
+}
+
+.page-header h2::after{
+  content:'';
+  display:block;
+  width:60px;
+  height:1px;
+  background:linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin:18px auto 0;
+}
+
+.page-header .subtitle{
+  margin-top:18px;
+  font-size:12px;
+  letter-spacing:2px;
+  color:var(--mid);
+  text-transform:uppercase;
+}
+
+/* CONTAINER */
+.container{
+  max-width:1200px;
+  margin:0 auto 80px;
+  padding:0 40px;
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));
+  gap:24px;
+  position:relative;
+  z-index:1;
+}
+
+/* CARD */
+.card{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:6px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  transition:all 0.4s cubic-bezier(0.25,0.8,0.25,1);
+  position:relative;
+  animation:fadeUp 0.5s ease both;
+}
+
+@keyframes fadeUp{
+  from{ opacity:0; transform:translateY(20px); }
+  to{   opacity:1; transform:translateY(0); }
+}
+
+.card::before{
+  content:'';
+  position:absolute;
+  bottom:0; left:0; right:0;
+  height:3px;
+  background:linear-gradient(90deg, var(--gold-light), var(--gold), var(--gold-dark));
+  opacity:0;
+  transition:opacity 0.3s ease;
+  z-index:2;
+}
+
+.card:hover{
+  border-color:var(--gold-light);
+  box-shadow:0 12px 48px rgba(200,168,122,0.13), 0 2px 8px rgba(0,0,0,0.04);
+  transform:translateY(-4px);
+}
+
+.card:hover::before{
+  opacity:1;
+}
+
+/* IMAGE */
+.card-img{
+  overflow:hidden;
+  background:var(--light-2);
+  position:relative;
+}
+
+.card img{
+  width:100%;
+  height:280px;
+  object-fit:cover;
+  display:block;
+  transition:transform 0.6s ease;
+}
+
+.card:hover img{
+  transform:scale(1.05);
+}
+
+/* CONTENT */
+.card-content{
+  padding:22px 24px 16px;
+  flex-grow:1;
+  border-bottom:1px solid var(--light-2);
+}
+
+.card-content h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;
+  font-weight:400;
+  letter-spacing:1px;
+  color:var(--dark);
+  margin-bottom:8px;
+  line-height:1.2;
+}
+
+.card-content p{
+  font-size:12px;
+  line-height:1.7; 
+  color:var(--mid);
+  margin-bottom:14px;
+  letter-spacing:0.2px;
+}
+
+.price{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;
+  font-weight:400;
+  color:var(--dark);
+  letter-spacing:0.5px;
+}
+
+.price::before{
+  content:'';
+  display:block;
+  width:24px;
+  height:1px;
+  background:var(--gold);
+  margin-bottom:8px;
+}
+
+/* ── BUTTONS (improved) ── */
+.card-buttons {
+  display: flex;
+  gap: 0;
+  padding: 0;
+  border-top: 1px solid var(--light-2);
+}
+
+/* shared base for both button types */
+.card-buttons form,
+.card-buttons > a {
+  flex: 1;
+}
+
+.card-buttons form {
+  border-right: 1px solid var(--light-2);
+}
+
+.card-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  padding: 14px 10px;
+  background: var(--white);
+  color: var(--dark);
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  font-family: 'Jost', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  transition: background 0.25s ease, color 0.25s ease, letter-spacing 0.25s ease;
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+/* icon glyphs via pseudo-elements */
+.btn-cart::before {
+  content: '';
+  display: inline-block;
+  width: 14px;
+  height: 13px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1714' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z'/%3E%3Cline x1='3' y1='6' x2='21' y2='6'/%3E%3Cpath d='M16 10a4 4 0 01-8 0'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  transition: background-image 0.25s ease;
+  flex-shrink: 0;
+}
+
+.btn-view::before {
+  content: '';
+  display: inline-block;
+  width: 14px;
+  height: 13px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1714' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  transition: background-image 0.25s ease;
+  flex-shrink: 0;
+}
+
+/* Cart button hover — gold fill */
+.card-buttons form:hover .card-button {
+  background: var(--gold);
+  color: var(--dark);
+  letter-spacing: 3px;
+}
+
+.card-buttons form:hover .btn-cart::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1714' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z'/%3E%3Cline x1='3' y1='6' x2='21' y2='6'/%3E%3Cpath d='M16 10a4 4 0 01-8 0'/%3E%3C/svg%3E");
+}
+
+/* View button hover — dark fill */
+.card-buttons > a:hover .card-button {
+  background: var(--dark);
+  color: var(--white);
+  letter-spacing: 3px;
+}
+
+.card-buttons > a:hover .btn-view::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E");
+}
+
+/* active press feedback */
+.card-button:active {
+  transform: scale(0.97);
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .container{ padding:0 20px; gap:16px; }
+  .card img{ height:220px; }
+  .page-header{ padding:100px 20px 44px; }
+  .card-buttons { flex-direction: column; }
+  .card-buttons form { border-right: none; border-bottom: 1px solid var(--light-2); }
+}
+
+</style>
+</head>
+<body>
+
+{% include 'bloom/header.html' %}
+
+<div class="page-header">
+  <span class="eyebrow">Bloom Fragrance</span>
+  <h2>Our Collection</h2>
+  <p class="subtitle">Handcrafted luxury scents</p>
+</div>
+
+<div class="container">
+{% for perfume in perfumes|dictsortreversed:"id" %}
+<div class="card">
+  <div class="card-img">
+    {% if perfume.image %}
+      <img src="{{ perfume.image.url }}" alt="{{ perfume.name }}">
+    {% else %}
+      <img src="https://via.placeholder.com/300x250?text=No+Image" alt="{{ perfume.name }}">
+    {% endif %}
+  </div>
+  <div class="card-content">
+    <h3>{{ perfume.name }}</h3>
+    <p>{{ perfume.description|truncatewords:15 }}</p>
+    <div class="price">₹ {{ perfume.price }}</div>
+  </div>
+  
+  <div class="card-buttons">
+    <!-- Add to Cart Button -->
+    <form method="POST" action="{% url 'add_to_cart' perfume.id %}">
+      {% csrf_token %}
+      <button type="submit" class="card-button btn-cart">Add to Cart</button>
+    </form>
+
+    <!-- View Details Button -->
+    <a href="{% url 'perfume_detail' perfume.id %}">
+      <button class="card-button btn-view">View Details</button>
+    </a>
+  </div> 
+
+</div> 
+{% endfor %}
+</div>
+  
+</body>
+</html>
